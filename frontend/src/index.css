@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #070b12;
+  color: #dbe4f0;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 细滚动条，贴合座舱风格 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2a40;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #283a55;
+}
+
+/* Markdown 正文样式 */
+.md-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d7e0ee;
+}
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4 {
+  color: #f1f6ff;
+  font-weight: 600;
+  margin: 1em 0 0.5em;
+}
+.md-body h1 {
+  font-size: 1.25rem;
+}
+.md-body h2 {
+  font-size: 1.1rem;
+  border-bottom: 1px solid #1c2a40;
+  padding-bottom: 0.35em;
+}
+.md-body h3 {
+  font-size: 1rem;
+}
+.md-body p {
+  margin: 0.5em 0;
+}
+.md-body ul,
+.md-body ol {
+  margin: 0.5em 0;
+  padding-left: 1.4em;
+}
+.md-body ul {
+  list-style: disc;
+}
+.md-body ol {
+  list-style: decimal;
+}
+.md-body li {
+  margin: 0.2em 0;
+}
+.md-body code {
+  background: #131d2e;
+  border: 1px solid #1c2a40;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.85em;
+  color: #7dd3fc;
+}
+.md-body pre {
+  background: #0b111c;
+  border: 1px solid #1c2a40;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  margin: 0.7em 0;
+}
+.md-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #cfe3ff;
+}
+.md-body blockquote {
+  border-left: 3px solid #22d3ee;
+  background: rgba(34, 211, 238, 0.06);
+  margin: 0.6em 0;
+  padding: 0.5em 0.9em;
+  color: #a9bdd6;
+  border-radius: 0 6px 6px 0;
+}
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  font-size: 13px;
+}
+.md-body th {
+  background: #131d2e;
+  color: #9fb4d0;
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid #1c2a40;
+}
+.md-body td {
+  padding: 6px 10px;
+  border: 1px solid #1c2a40;
+}
+.md-body tr:nth-child(even) td {
+  background: rgba(19, 29, 46, 0.45);
+}
+.md-body strong {
+  color: #f4f8ff;
+}
+.md-body a {
+  color: #22d3ee;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
