@@ -1,0 +1,63 @@
+name: ad-dataloop-copilot
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ad-dataloop-copilot-backend:1.0.0
+    container_name: ad-dataloop-backend
+    restart: unless-stopped
+    environment:
+      AD_DATA_DIR: /app/data
+      AD_DATABASE_URL: ""
+      AD_LLM_BASE_URL: ${AD_LLM_BASE_URL:-https://api.openai.com/v1}
+      AD_LLM_API_KEY: ${AD_LLM_API_KEY:-}
+      AD_LLM_MODEL: ${AD_LLM_MODEL:-gpt-4o-mini}
+      AD_MAX_STEPS: ${AD_MAX_STEPS:-6}
+      AD_TOOL_TIMEOUT_S: ${AD_TOOL_TIMEOUT_S:-15}
+      AD_SSE_HEARTBEAT_S: ${AD_SSE_HEARTBEAT_S:-15}
+      AD_CORS_ORIGINS: ${AD_CORS_ORIGINS:-*}
+      AD_RAG_TOP_K: ${AD_RAG_TOP_K:-3}
+      AD_RAG_MIN_SCORE: ${AD_RAG_MIN_SCORE:-0.05}
+      AD_ROADTEST_API_URL: ${AD_ROADTEST_API_URL:-}
+      AD_ROADTEST_API_TOKEN: ${AD_ROADTEST_API_TOKEN:-}
+      AD_ROADTEST_API_TIMEOUT_S: ${AD_ROADTEST_API_TIMEOUT_S:-15}
+      AD_ROADTEST_SYNC_INTERVAL_S: ${AD_ROADTEST_SYNC_INTERVAL_S:-0}
+      AD_NHTSA_ADS_URL: ${AD_NHTSA_ADS_URL:-https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv}
+      AD_NHTSA_ADAS_URL: ${AD_NHTSA_ADAS_URL:-https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADAS.csv}
+      AD_SIM_PLATFORM_URL: ${AD_SIM_PLATFORM_URL:-}
+      AD_SIM_PLATFORM_TOKEN: ${AD_SIM_PLATFORM_TOKEN:-}
+      AD_SIM_PLATFORM_TIMEOUT_S: ${AD_SIM_PLATFORM_TIMEOUT_S:-15}
+      AD_SIM_CALLBACK_TOKEN: ${AD_SIM_CALLBACK_TOKEN:-}
+      AD_SIM_AUTO_DISPATCH: ${AD_SIM_AUTO_DISPATCH:-true}
+    volumes:
+      - ad_dataloop_data:/app/data
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    networks:
+      - ad-dataloop-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: ad-dataloop-copilot-frontend:1.0.0
+    container_name: ad-dataloop-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    networks:
+      - ad-dataloop-net
+
+volumes:
+  ad_dataloop_data:
+    name: ad-dataloop-data
+
+networks:
+  ad-dataloop-net:
+    name: ad-dataloop-net
+    driver: bridge
