@@ -145,6 +145,8 @@ ad-dataloop-copilot/
 │   ├── Dockerfile
 │   ├── nginx.conf                  # 静态托管 + /api 反向代理（SSE 关闭缓冲）
 │   └── .dockerignore
+├── docs/
+│   └── screenshots/                # 功能验证运行截图（README 5.3 引用）
 ├── .github/workflows/ci.yml        # CI：后端 pytest + 前端构建
 ├── docker-compose.yml
 ├── start.sh                        # Linux / macOS / Git Bash 一键启动
@@ -309,6 +311,50 @@ npm run dev
 - 左侧会话历史：切换历史会话可还原时间线、图表与 Trace；删除会话同步移除
 - 知识库管理：上传一份 `.md` 后可立即被检索命中，删除后不再命中
 - 在设置中填入真实 API Key 并关闭 Demo Mock，可用真实模型完成同样的工具闭环
+
+### 5.3 功能验证运行截图
+
+以下截图均由 Playwright 驱动真实前端（Vite 5173）+ 真实后端（FastAPI 8000）+ Demo Mock 引擎实跑截取，数据库查询、RAG 检索、工单落库与复测流程均为真实执行结果。
+
+**① 空白首屏与快捷入口**
+
+![空白首屏与快捷入口](docs/screenshots/01-home.png)
+
+- 左侧会话历史、中间三张一键演示卡片与 4 个工具卡片、右侧 Trace / 工单双 Tab
+
+**② 统计类：Top 3 接管场景 + 天气分布（右侧 Trace 监控）**
+
+![Top 3 接管场景统计](docs/screenshots/02-top3-trace.png)
+
+- 真实查询 NHTSA SGO 入库的 2008 条接管记录，输出场景排名表、担忧天气分布与 TTC 等级结构；
+- 右侧实时展示耗时、Tokens 明细、工具调用次数与推理步数
+
+**③ 详情 + 运动学曲线（Recharts 双轴图）**
+
+![Trip 详情与运动学曲线](docs/screenshots/03-p0-chart.png)
+
+- 展示 Trip 详情 Markdown 表格与内嵌双轴曲线：左轴车速（km/h）、右轴相对距离（m）与 TTC（s），`t=0` 处虚线标注人工接管；
+- 图中为通过 `POST /api/ingest/takeovers` 写入的带 `kinematics` 演示记录 `TRIP-20261101-01`（NHTSA 公开数据不含 CAN 时序，无法绘制该曲线，相关字段按 0 占位、未编造）
+
+**④ ODD 判定 + 创建仿真回归工单（右侧工单面板）**
+
+![ODD 判定与创建仿真工单](docs/screenshots/04-odd-issue.png)
+
+- 对照 ODD 规范判断 `NHTSA-ADS-30270-16196-v1` 未超出设计运行域，自动创建 P0 级 `sim_regression` 工单；
+- 建单即自动下发内置规则化回放执行器，回写 6 项断言校验结果与风险分 `90/100`，右侧工单面板自动刷新
+
+**⑤ 修复登记 + 复测对比（闭环验证）**
+
+![修复登记与复测对比](docs/screenshots/05-fix-retest.png)
+
+- 登记修复方案与修复项（`vru_perception` / `early_braking` / `sensor_degrade` / `low_speed_avoid`）后点击「复测验证」；
+- 复测对比展示基线 vs 第 1 轮：改善 4 项 / 回退 0 项、风险分 `90 → 30`，全部断言通过后工单自动转为 `resolved`
+
+**⑥ 知识库管理：上传 + 混合检索调试**
+
+![知识库管理与检索调试](docs/screenshots/06-knowledge.png)
+
+- 上传示例 ODD 规范 Markdown 文档并自动切片入库，检索「暴雨 降雨量 8 mm/h 是否超出 ODD」直接命中 `2.3 降雨量要求` 条款原文
 
 ---
 
